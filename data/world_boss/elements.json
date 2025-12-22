@@ -1,0 +1,64 @@
+{
+  "elements": {
+    "summon_medium": {
+      "roi": {
+        "x": 986,
+        "y": 870,
+        "width": 287,
+        "height": 96
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "summon_large": {
+      "roi": {
+        "x": 1092,
+        "y": 665,
+        "width": 248,
+        "height": 175
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "summon_small": {
+      "roi": {
+        "x": 968,
+        "y": 752,
+        "width": 235,
+        "height": 100
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "start": {
+      "roi": {
+        "x": 702,
+        "y": 890,
+        "width": 362,
+        "height": 96
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "yes": {
+      "roi": {
+        "x": 655,
+        "y": 665,
+        "width": 260,
+        "height": 92
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "regroup": {
+      "roi": {
+        "x": 654,
+        "y": 912,
+        "width": 435,
+        "height": 94
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    }
+  }
+}

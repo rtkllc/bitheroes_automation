@@ -1,0 +1,42 @@
+import os
+
+
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(PROJECT_ROOT, "data")
+LOGS_DIR = os.path.join(PROJECT_ROOT, "logs")
+
+GAME_ZONE_PATH = os.path.join(DATA_DIR, "game_zones", "game_zone.json")
+
+COMMON_DIR = os.path.join(DATA_DIR, "common")
+GAME_MODES_DIR = os.path.join(DATA_DIR, "game_modes")
+
+DEFAULT_THRESHOLD = 0.92
+
+WEEKLY_LOBBY_ICONS = [
+    "pvpicon",
+    "gvgicon",
+    "gauntleticon",
+    "bossicon",
+    "raidicon",
+]
+
+BATTLE_DOWNTIME_SECONDS = 60
+
+QUICK_BATTLE_DOWNTIME_SECONDS = 2
+
+FAIL_TITLE_CHECK_TIMEOUT_SECONDS = 2.0
+
+MOUSE_MOVE_DURATION_MULTIPLIER = 0.33
+MOUSE_FIXED_DELAY_MULTIPLIER = 0.33
+MOUSE_PARK_DURATION_MIN_SECONDS = 0.09
+MOUSE_PARK_DURATION_MAX_SECONDS = 0.22
+
+MOUSE_PARK_BOTTOM_MARGIN_PIXELS = 0
+MOUSE_PARK_X_JITTER_PIXELS = 8
+MOUSE_PARK_Y_JITTER_PIXELS = 6
+
+MAX_CLOSE_CLICKS = 6
+
+LOG_LEVEL = "DEBUG"
+LOG_TO_CONSOLE = True
+LOG_TO_FILE = True

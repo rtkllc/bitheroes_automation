@@ -1,0 +1,94 @@
+{
+  "elements": {
+    "close": {
+      "roi": {
+        "x": 1183,
+        "y": 93,
+        "width": 458,
+        "height": 205
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "fail_title": {
+      "roi": {
+        "x": 730,
+        "y": 258,
+        "width": 387,
+        "height": 80
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "no": {
+      "roi": {
+        "x": 938,
+        "y": 678,
+        "width": 246,
+        "height": 79
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "accept": {
+      "roi": {
+        "x": 996,
+        "y": 894,
+        "width": 347,
+        "height": 76
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "town": {
+      "roi": {
+        "x": 657,
+        "y": 897,
+        "width": 564,
+        "height": 131
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "play": {
+      "roi": {
+        "x": 1112,
+        "y": 472,
+        "width": 236,
+        "height": 170
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "fight": {
+      "roi": {
+        "x": 1215,
+        "y": 692,
+        "width": 248,
+        "height": 86
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "exit_title": {
+      "roi": {
+        "x": 730,
+        "y": 259,
+        "width": 386,
+        "height": 81
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "yes": {
+      "roi": {
+        "x": 660,
+        "y": 672,
+        "width": 249,
+        "height": 87
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    }
+  }
+}

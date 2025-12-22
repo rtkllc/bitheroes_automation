@@ -1,0 +1,34 @@
+{
+  "elements": {
+    "summon": {
+      "roi": {
+        "x": 1092,
+        "y": 669,
+        "width": 245,
+        "height": 167
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "heroic": {
+      "roi": {
+        "x": 1175,
+        "y": 417,
+        "width": 286,
+        "height": 87
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "rerun": {
+      "roi": {
+        "x": 662,
+        "y": 910,
+        "width": 282,
+        "height": 84
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    }
+  }
+}
