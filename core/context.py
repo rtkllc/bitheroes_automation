@@ -33,7 +33,18 @@ class AutomationContext:
         game_zone = AutomationContext._load_game_zone()
 
         elements: Dict[str, Dict[str, ElementSpec]] = {}
-        for category in ["common", "game_modes", "pvp", "gvg", "gauntlet", "world_boss", "raid", "invasion", "expedition", "trials"]:
+        for category in [
+            "common",
+            "game_modes",
+            "pvp",
+            "gvg",
+            "gauntlet",
+            "world_boss",
+            "raid",
+            "invasion",
+            "trials",
+            "hero_switch",
+        ]:
             specs = AutomationContext._load_elements_for_category(category)
             if specs:
                 elements[category] = specs
@@ -82,7 +93,7 @@ class AutomationContext:
                     width=int(roi["width"]),
                     height=int(roi["height"]),
                 ),
-                threshold=float(spec.get("threshold", config.DEFAULT_THRESHOLD)),
+                threshold=float(config.DEFAULT_THRESHOLD),
                 match_mode=str(spec.get("match_mode", "gray")),
             )
 
@@ -116,5 +127,16 @@ def ensure_data_layout() -> None:
     _ensure_dir(config.DATA_DIR)
     _ensure_dir(os.path.join(config.DATA_DIR, "game_zones"))
 
-    for category in ["common", "game_modes", "pvp", "gvg", "gauntlet", "world_boss", "raid", "invasion", "expedition", "trials"]:
+    for category in [
+        "common",
+        "game_modes",
+        "pvp",
+        "gvg",
+        "gauntlet",
+        "world_boss",
+        "raid",
+        "invasion",
+        "trials",
+        "hero_switch",
+    ]:
         _ensure_dir(os.path.join(config.DATA_DIR, category))

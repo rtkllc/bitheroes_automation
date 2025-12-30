@@ -2,60 +2,70 @@
   "elements": {
     "summon_medium": {
       "roi": {
-        "x": 986,
-        "y": 870,
-        "width": 287,
-        "height": 96
+        "x": 747,
+        "y": 840,
+        "width": 320,
+        "height": 121
       },
       "threshold": 0.92,
       "match_mode": "gray"
     },
     "summon_large": {
       "roi": {
-        "x": 1092,
-        "y": 665,
-        "width": 248,
-        "height": 175
+        "x": 845,
+        "y": 642,
+        "width": 281,
+        "height": 210
       },
       "threshold": 0.92,
       "match_mode": "gray"
     },
     "summon_small": {
       "roi": {
-        "x": 968,
-        "y": 752,
-        "width": 235,
-        "height": 100
+        "x": 732,
+        "y": 718,
+        "width": 264,
+        "height": 133
       },
       "threshold": 0.92,
       "match_mode": "gray"
     },
     "start": {
       "roi": {
-        "x": 702,
-        "y": 890,
-        "width": 362,
-        "height": 96
-      },
-      "threshold": 0.92,
-      "match_mode": "gray"
-    },
-    "yes": {
-      "roi": {
-        "x": 655,
-        "y": 665,
-        "width": 260,
-        "height": 92
+        "x": 484,
+        "y": 859,
+        "width": 373,
+        "height": 122
       },
       "threshold": 0.92,
       "match_mode": "gray"
     },
     "regroup": {
       "roi": {
-        "x": 654,
-        "y": 912,
-        "width": 435,
-        "height": 94
+        "x": 441,
+        "y": 861,
+        "width": 598,
+        "height": 138
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "confirm_title": {
+      "roi": {
+        "x": 461,
+        "y": 237,
+        "width": 483,
+        "height": 142
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "close_x": {
+      "roi": {
+        "x": 1162,
+        "y": 148,
+        "width": 124,
+        "height": 131
       },
       "threshold": 0.92,
       "match_mode": "gray"

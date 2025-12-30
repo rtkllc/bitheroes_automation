@@ -2,10 +2,10 @@
   "elements": {
     "pvpicon": {
       "roi": {
-        "x": 32,
-        "y": 177,
-        "width": 109,
-        "height": 108
+        "x": -2,
+        "y": 144,
+        "width": 164,
+        "height": 157
       },
       "threshold": 0.92,
       "match_mode": "gray"
@@ -32,20 +32,40 @@
     },
     "bossicon": {
       "roi": {
-        "x": 30,
-        "y": 334,
-        "width": 105,
-        "height": 105
+        "x": 6,
+        "y": 297,
+        "width": 130,
+        "height": 135
       },
       "threshold": 0.92,
       "match_mode": "gray"
     },
     "raidicon": {
       "roi": {
-        "x": 44,
-        "y": 474,
-        "width": 78,
-        "height": 107
+        "x": 14,
+        "y": 427,
+        "width": 131,
+        "height": 129
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "trialsicon": {
+      "roi": {
+        "x": 1262,
+        "y": 581,
+        "width": 140,
+        "height": 154
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "invasionicon": {
+      "roi": {
+        "x": 1256,
+        "y": 442,
+        "width": 143,
+        "height": 156
       },
       "threshold": 0.92,
       "match_mode": "gray"

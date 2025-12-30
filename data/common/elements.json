@@ -2,90 +2,70 @@
   "elements": {
     "close": {
       "roi": {
-        "x": 1183,
-        "y": 93,
-        "width": 458,
-        "height": 205
+        "x": 934,
+        "y": 53,
+        "width": 482,
+        "height": 278
       },
-      "threshold": 0.92,
+      "threshold": 0.9,
       "match_mode": "gray"
     },
     "fail_title": {
       "roi": {
-        "x": 730,
-        "y": 258,
-        "width": 387,
-        "height": 80
-      },
-      "threshold": 0.92,
-      "match_mode": "gray"
-    },
-    "no": {
-      "roi": {
-        "x": 938,
-        "y": 678,
-        "width": 246,
-        "height": 79
+        "x": 454,
+        "y": 232,
+        "width": 485,
+        "height": 151
       },
       "threshold": 0.92,
       "match_mode": "gray"
     },
     "accept": {
       "roi": {
-        "x": 996,
-        "y": 894,
-        "width": 347,
-        "height": 76
+        "x": 763,
+        "y": 860,
+        "width": 358,
+        "height": 104
       },
       "threshold": 0.92,
       "match_mode": "gray"
     },
     "town": {
       "roi": {
-        "x": 657,
-        "y": 897,
-        "width": 564,
-        "height": 131
+        "x": 439,
+        "y": 861,
+        "width": 619,
+        "height": 146
       },
       "threshold": 0.92,
       "match_mode": "gray"
     },
     "play": {
       "roi": {
-        "x": 1112,
-        "y": 472,
-        "width": 236,
-        "height": 170
+        "x": 868,
+        "y": 442,
+        "width": 258,
+        "height": 198
       },
       "threshold": 0.92,
       "match_mode": "gray"
     },
     "fight": {
       "roi": {
-        "x": 1215,
-        "y": 692,
-        "width": 248,
-        "height": 86
+        "x": 978,
+        "y": 360,
+        "width": 245,
+        "height": 411
       },
       "threshold": 0.92,
       "match_mode": "gray"
     },
     "exit_title": {
       "roi": {
-        "x": 730,
-        "y": 259,
-        "width": 386,
-        "height": 81
-      },
-      "threshold": 0.92,
-      "match_mode": "gray"
-    },
-    "yes": {
-      "roi": {
-        "x": 660,
-        "y": 672,
-        "width": 249,
-        "height": 87
+        "x": 462,
+        "y": 238,
+        "width": 472,
+        "height": 144
       },
       "threshold": 0.92,
       "match_mode": "gray"

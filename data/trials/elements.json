@@ -1,0 +1,14 @@
+{
+  "elements": {
+    "play": {
+      "roi": {
+        "x": 867,
+        "y": 451,
+        "width": 261,
+        "height": 202
+      },
+      "threshold": 0.92,
+      "match_mode": "gray"
+    }
+  }
+}

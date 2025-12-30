@@ -13,10 +13,16 @@ Modes:
   quest
   gvg
   gauntlet
+  invasion
+  trials
   world_boss
   raid
   quest_raid
   cycle
+  full_cycle
+  hero_switch
+  hero_switch_cycle
+  loading_test
 EOF
 }
 
@@ -40,6 +46,12 @@ case "$MODE" in
   gauntlet)
     exec python3 "$SCRIPT_DIR/main.py" run gauntlet
     ;;
+  invasion)
+    exec python3 "$SCRIPT_DIR/main.py" run invasion
+    ;;
+  trials)
+    exec python3 "$SCRIPT_DIR/main.py" run trials
+    ;;
   world_boss)
     exec python3 "$SCRIPT_DIR/main.py" run world_boss
     ;;
@@ -52,9 +64,21 @@ case "$MODE" in
   cycle)
     exec python3 "$SCRIPT_DIR/main.py" run cycle
     ;;
+  full_cycle)
+    exec python3 "$SCRIPT_DIR/main.py" run full_cycle
+    ;;
+  hero_switch)
+    exec python3 "$SCRIPT_DIR/main.py" run hero_switch
+    ;;
+  hero_switch_cycle)
+    exec python3 "$SCRIPT_DIR/main.py" run hero_switch_cycle
+    ;;
+  loading_test)
+    exec python3 "$SCRIPT_DIR/main.py" run loading_test
+    ;;
   trials|boss)
     echo "Mode '$MODE' is not implemented in bh_v4 yet."
-    echo "Implemented modes: pvp, quest, gvg, gauntlet, world_boss, raid, cycle"
+    echo "Implemented modes: pvp, quest, gvg, gauntlet, world_boss, raid, cycle, full_cycle, hero_switch, hero_switch_cycle, loading_test"
     exit 2
     ;;
   *)

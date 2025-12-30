@@ -8,10 +8,16 @@ from automation.pvp import PVPMode
 from automation.quest import QuestMode
 from automation.gvg import GVGMode
 from automation.gauntlet import GauntletMode
+from automation.trials import TrialsMode
+from automation.invasion import InvasionMode
 from automation.world_boss import WorldBossMode
 from automation.raid import RaidMode
 from automation.quest_raid import QuestRaidMode
 from automation.cycle import CycleMode
+from automation.cycle import FullCycleHeroesMode
+from automation.hero_switch import HeroSwitchMode
+from automation.hero_switch import HeroSwitchCycleMode
+from automation.loading_test import LoadingTestMode
 from core.context import AutomationContext
 
 
@@ -23,12 +29,44 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("setup-game-zone")
 
     cap = sub.add_parser("capture-element")
-    cap.add_argument("category", choices=["common", "game_modes", "pvp", "gvg", "gauntlet", "world_boss", "raid", "invasion", "expedition", "trials"])
+    cap.add_argument(
+        "category",
+        choices=[
+            "common",
+            "game_modes",
+            "pvp",
+            "gvg",
+            "gauntlet",
+            "world_boss",
+            "raid",
+            "invasion",
+            "trials",
+            "hero_switch",
+        ],
+    )
     cap.add_argument("name")
     cap.add_argument("--threshold", type=float, default=config.DEFAULT_THRESHOLD)
 
     run = sub.add_parser("run")
-    run.add_argument("mode", choices=["pvp", "quest", "gvg", "gauntlet", "world_boss", "raid", "quest_raid", "cycle"])
+    run.add_argument(
+        "mode",
+        choices=[
+            "pvp",
+            "quest",
+            "gvg",
+            "gauntlet",
+            "invasion",
+            "trials",
+            "world_boss",
+            "raid",
+            "quest_raid",
+            "cycle",
+            "full_cycle",
+            "hero_switch",
+            "hero_switch_cycle",
+            "loading_test",
+        ],
+    )
 
     return parser
 
@@ -57,6 +95,10 @@ def main() -> int:
             return 0 if GVGMode(ctx).run() else 1
         if args.mode == "gauntlet":
             return 0 if GauntletMode(ctx).run() else 1
+        if args.mode == "invasion":
+            return 0 if InvasionMode(ctx).run() else 1
+        if args.mode == "trials":
+            return 0 if TrialsMode(ctx).run() else 1
         if args.mode == "world_boss":
             return 0 if WorldBossMode(ctx).run() else 1
         if args.mode == "raid":
@@ -65,6 +107,14 @@ def main() -> int:
             return 0 if QuestRaidMode(ctx).run() else 1
         if args.mode == "cycle":
             return 0 if CycleMode(ctx).run() else 1
+        if args.mode == "full_cycle":
+            return 0 if FullCycleHeroesMode(ctx).run() else 1
+        if args.mode == "hero_switch":
+            return 0 if HeroSwitchMode(ctx).run() else 1
+        if args.mode == "hero_switch_cycle":
+            return 0 if HeroSwitchCycleMode(ctx).run() else 1
+        if args.mode == "loading_test":
+            return 0 if LoadingTestMode(ctx).run() else 1
 
     return 1
 

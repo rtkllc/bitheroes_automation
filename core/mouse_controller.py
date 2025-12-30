@@ -56,6 +56,41 @@ class MouseController:
             pts.append((int(x), int(y)))
         return pts
 
+    def _move_along_path(self, path: list[tuple[int, int]], duration: float) -> None:
+        if not path:
+            return
+
+        total_points = len(path)
+        for i, (x, y) in enumerate(path):
+            progress = i / total_points
+            speed_multiplier = 1.0 + 0.5 * math.sin(progress * math.pi)
+            point_duration = (duration / total_points) / speed_multiplier
+            pyautogui.moveTo(x, y, duration=point_duration, tween=pyautogui.easeOutQuad)
+
+    def _move_to_with_overshoot(self, target_x: int, target_y: int, duration: float) -> None:
+        current_x, current_y = pyautogui.position()
+        distance = math.sqrt((target_x - current_x) ** 2 + (target_y - current_y) ** 2)
+
+        overshoot_x = target_x
+        overshoot_y = target_y
+        if distance > 50:
+            overshoot_distance = random.randint(2, 8)
+            angle = math.atan2(target_y - current_y, target_x - current_x)
+            overshoot_x = target_x + int(overshoot_distance * math.cos(angle))
+            overshoot_y = target_y + int(overshoot_distance * math.sin(angle))
+
+        path = self._bezier_points(current_x, current_y, overshoot_x, overshoot_y)
+        self._move_along_path(path, duration)
+
+        if overshoot_x != target_x or overshoot_y != target_y:
+            time.sleep(random.uniform(0.01, 0.03))
+            pyautogui.moveTo(target_x, target_y, duration=random.uniform(0.02, 0.04))
+
+        tremor_x = target_x + random.randint(-2, 2)
+        tremor_y = target_y + random.randint(-2, 2)
+        pyautogui.moveTo(tremor_x, tremor_y, duration=0.01)
+        pyautogui.moveTo(target_x, target_y, duration=0.01)
+
     def move_to(self, x: int, y: int):
         cx, cy = pyautogui.position()
         dist = math.sqrt((x - cx) ** 2 + (y - cy) ** 2)
@@ -63,16 +98,23 @@ class MouseController:
             return
 
         duration = self._movement_time(dist)
-        pyautogui.moveTo(x, y, duration=duration, tween=pyautogui.easeInOutQuad)
+        self._move_to_with_overshoot(x, y, duration)
 
     def click(self, x: int, y: int, park: bool = False):
         self.move_to(x, y)
-        time.sleep(0.03)
+
+        time.sleep(random.uniform(0.005, 0.02))
+
+        click_duration = random.uniform(0.05, 0.12)
         pyautogui.mouseDown(button="left")
-        time.sleep(0.08)
+        time.sleep(click_duration)
         pyautogui.mouseUp(button="left")
 
-        time.sleep(0.02)
+        time.sleep(random.uniform(0.01, 0.03))
+        final_x = x + random.randint(-1, 1)
+        final_y = y + random.randint(-1, 1)
+        pyautogui.moveTo(final_x, final_y, duration=0.02)
+
         if park:
             self.park_safe()
 

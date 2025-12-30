@@ -2,6 +2,7 @@ import os
 import time
 
 import cv2
+import pyautogui
 
 import config
 from core.context import AutomationContext
@@ -21,6 +22,80 @@ class Unstuck:
         self._matcher = matcher
         self._mouse = mouse
 
+    def _post_click_cooldown(self, spec, step: str) -> None:
+        end = time.time() + 1.0
+        verify_attempt = 0
+        while time.time() < end:
+            verify_attempt += 1
+            frame2 = self._grabber.capture()
+            res2, dbg2 = self._matcher.match(frame2, spec)
+            logger.debug(
+                f"{step} post_click verify_gone found={res2.found} conf={dbg2.best_confidence:.3f} thr={dbg2.threshold:.2f} roi={dbg2.roi} ms={dbg2.duration_ms:.1f} attempt={verify_attempt}"
+            )
+            if not res2.found:
+                return
+            time.sleep(0.1)
+
+    def soft_close_once(self, frame, reason: str) -> bool:
+        exit_spec = self._ctx.maybe_get("common", "exit_title")
+        if exit_spec is not None:
+            exit_res, exit_dbg = self._matcher.match(frame, exit_spec)
+            logger.debug(
+                f"soft_close_once match exit_title found={exit_res.found} conf={exit_dbg.best_confidence:.3f} thr={exit_dbg.threshold:.2f} roi={exit_dbg.roi} ms={exit_dbg.duration_ms:.1f} reason={reason}"
+            )
+            if exit_res.found:
+                logger.info("soft_close_once press_space exit_title")
+                pyautogui.press("space")
+                self._post_click_cooldown(exit_spec, step="soft_close_once_press_space")
+                return True
+
+        fail_spec = self._ctx.maybe_get("common", "fail_title")
+        if fail_spec is not None:
+            fail_res, fail_dbg = self._matcher.match(frame, fail_spec)
+            logger.debug(
+                f"soft_close_once match fail_title found={fail_res.found} conf={fail_dbg.best_confidence:.3f} thr={fail_dbg.threshold:.2f} roi={fail_dbg.roi} ms={fail_dbg.duration_ms:.1f} reason={reason}"
+            )
+            if fail_res.found:
+                logger.info("soft_close_once press_esc fail_title")
+                pyautogui.press("esc")
+                self._post_click_cooldown(fail_spec, step="soft_close_once_press_esc")
+                return True
+
+        close_spec = self._ctx.maybe_get("common", "close")
+        if close_spec is None:
+            return False
+
+        close_res, close_dbg = self._matcher.match(frame, close_spec)
+        logger.debug(
+            f"soft_close_once match close found={close_res.found} conf={close_dbg.best_confidence:.3f} thr={close_dbg.threshold:.2f} roi={close_dbg.roi} ms={close_dbg.duration_ms:.1f} reason={reason}"
+        )
+
+        if close_res.found:
+            logger.info("soft_close_once press_esc close")
+            pyautogui.press("esc")
+            self._post_click_cooldown(close_spec, step="soft_close_once_press_esc")
+            return True
+
+        return False
+
+    def soft_close(self, reason: str) -> bool:
+        logger.warning(f"soft_close_start reason={reason}")
+
+        did_something = False
+
+        for i in range(config.MAX_CLOSE_CLICKS):
+            frame = self._grabber.capture()
+
+            if self.soft_close_once(frame, reason):
+                did_something = True
+                time.sleep(0.5)
+                continue
+
+            break
+
+        logger.warning(f"soft_close_done did_something={did_something}")
+        return did_something
+
     def run(self, reason: str) -> None:
         logger.warning(f"unstuck_start reason={reason}")
 
@@ -28,9 +103,6 @@ class Unstuck:
         safe_reason = "".join(ch if (ch.isalnum() or ch in "_-.") else "_" for ch in reason)[:80]
         capture_dir = os.path.join("debug", "unstuck", f"{session_ts}_{safe_reason}")
         os.makedirs(capture_dir, exist_ok=True)
-
-        center_x = self._ctx.game_zone.x + (self._ctx.game_zone.width // 2)
-        center_y = self._ctx.game_zone.y + (self._ctx.game_zone.height // 2)
 
         for i in range(config.MAX_CLOSE_CLICKS):
             frame = self._grabber.capture()
@@ -44,21 +116,12 @@ class Unstuck:
                     f"match exit_title found={exit_res.found} conf={exit_dbg.best_confidence:.3f} thr={exit_dbg.threshold:.2f} roi={exit_dbg.roi} ms={exit_dbg.duration_ms:.1f}"
                 )
                 if exit_res.found:
-                    yes_spec = self._ctx.maybe_get("common", "yes")
-                    if yes_spec is None:
-                        logger.warning("exit_title found but missing common/yes element; capture it first")
-                    else:
-                        yes_res, yes_dbg = self._matcher.match(frame, yes_spec)
-                        logger.debug(
-                            f"match yes found={yes_res.found} conf={yes_dbg.best_confidence:.3f} thr={yes_dbg.threshold:.2f} roi={yes_dbg.roi} ms={yes_dbg.duration_ms:.1f}"
-                        )
-                        if yes_res.found and yes_res.x is not None and yes_res.y is not None:
-                            logger.info("click yes")
-                            self._mouse.click(yes_res.x, yes_res.y)
-                            time.sleep(0.5)
-                            frame_after = self._grabber.capture()
-                            cv2.imwrite(os.path.join(capture_dir, f"{i:02d}_after_yes.png"), frame_after)
-                            continue
+                    logger.info("press_space exit_title")
+                    pyautogui.press("space")
+                    self._post_click_cooldown(exit_spec, step="unstuck_press_space")
+                    frame_after = self._grabber.capture()
+                    cv2.imwrite(os.path.join(capture_dir, f"{i:02d}_after_space.png"), frame_after)
+                    continue
 
             fail_spec = self._ctx.maybe_get("common", "fail_title")
             if fail_spec is not None:
@@ -67,41 +130,28 @@ class Unstuck:
                     f"match fail_title found={fail_res.found} conf={fail_dbg.best_confidence:.3f} thr={fail_dbg.threshold:.2f} roi={fail_dbg.roi} ms={fail_dbg.duration_ms:.1f}"
                 )
                 if fail_res.found:
-                    no_spec = self._ctx.get("common", "no")
-                    no_res, no_dbg = self._matcher.match(frame, no_spec)
-                    logger.debug(
-                        f"match no found={no_res.found} conf={no_dbg.best_confidence:.3f} thr={no_dbg.threshold:.2f} roi={no_dbg.roi} ms={no_dbg.duration_ms:.1f}"
-                    )
-                    if no_res.found and no_res.x is not None and no_res.y is not None:
-                        logger.info("click no")
-                        self._mouse.click(no_res.x, no_res.y)
-                        time.sleep(0.5)
-                        frame_after = self._grabber.capture()
-                        cv2.imwrite(os.path.join(capture_dir, f"{i:02d}_after_no.png"), frame_after)
-                        continue
+                    logger.info("press_esc fail_title")
+                    pyautogui.press("esc")
+                    self._post_click_cooldown(fail_spec, step="unstuck_press_esc")
+                    frame_after = self._grabber.capture()
+                    cv2.imwrite(os.path.join(capture_dir, f"{i:02d}_after_esc.png"), frame_after)
+                    continue
 
             close_spec = self._ctx.maybe_get("common", "close")
             if close_spec is None:
                 break
 
-            close_results, close_dbg = self._matcher.match_all(frame, close_spec, max_results=2)
+            close_res, close_dbg = self._matcher.match(frame, close_spec)
             logger.debug(
-                f"match close found={len(close_results) > 0} conf={close_dbg.best_confidence:.3f} thr={close_dbg.threshold:.2f} roi={close_dbg.roi} ms={close_dbg.duration_ms:.1f}"
+                f"match close found={close_res.found} conf={close_dbg.best_confidence:.3f} thr={close_dbg.threshold:.2f} roi={close_dbg.roi} ms={close_dbg.duration_ms:.1f}"
             )
 
-            if close_results:
-                best = min(
-                    close_results,
-                    key=lambda r: ((r.x - center_x) ** 2 + (r.y - center_y) ** 2) if (r.x is not None and r.y is not None) else float("inf"),
-                )
-                if best.x is not None and best.y is not None:
-                    logger.info(f"click close attempt={i+1}/{config.MAX_CLOSE_CLICKS} x={best.x} y={best.y} conf={best.confidence:.3f} candidates={len(close_results)}")
-                    self._mouse.click(best.x, best.y)
-                    time.sleep(0.5)
-                    frame_after = self._grabber.capture()
-                    cv2.imwrite(os.path.join(capture_dir, f"{i:02d}_after_close.png"), frame_after)
-                    continue
-                time.sleep(0.5)
+            if close_res.found:
+                logger.info(f"press_esc close attempt={i+1}/{config.MAX_CLOSE_CLICKS}")
+                pyautogui.press("esc")
+                self._post_click_cooldown(close_spec, step="unstuck_press_esc")
+                frame_after = self._grabber.capture()
+                cv2.imwrite(os.path.join(capture_dir, f"{i:02d}_after_esc.png"), frame_after)
                 continue
 
             all_icons_found = True
