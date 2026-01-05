@@ -23,6 +23,7 @@ GAME_MODES_REQUIRED=(
   bossicon
   raidicon
   invasionicon
+  expeditionicon
 )
 
 PVP_REQUIRED=(
@@ -45,6 +46,11 @@ RAID_REQUIRED=(
 
 TRIALS_REQUIRED=(
   play
+)
+
+EXPEDITION_REQUIRED=(
+  zone
+  enter
 )
 
 HERO_SWITCH_REQUIRED=(
@@ -74,6 +80,7 @@ Usage:
   ./capture.sh world_boss
   ./capture.sh raid
   ./capture.sh trials
+  ./capture.sh expedition
   ./capture.sh hero_switch
   ./capture.sh missing
   ./capture.sh element <category> <name> [threshold]
@@ -85,6 +92,7 @@ Groups:
   world_boss
   raid
   trials
+  expedition
   hero_switch
 
 Notes:
@@ -257,6 +265,11 @@ capture_group() {
         capture_prompt trials "$name"
       done
       ;;
+    expedition)
+      for name in "${EXPEDITION_REQUIRED[@]}"; do
+        capture_prompt expedition "$name"
+      done
+      ;;
     hero_switch)
       for name in "${HERO_SWITCH_REQUIRED[@]}"; do
         capture_prompt hero_switch "$name"
@@ -313,6 +326,14 @@ capture_missing() {
     fi
   done
 
+  for name in "${EXPEDITION_REQUIRED[@]}"; do
+    if ! is_captured expedition "$name"; then
+      echo "Missing: expedition/$name"
+      capture_prompt expedition "$name"
+      missing_any=1
+    fi
+  done
+
   for name in "${HERO_SWITCH_REQUIRED[@]}"; do
     if ! is_captured hero_switch "$name"; then
       echo "Missing: hero_switch/$name"
@@ -322,7 +343,7 @@ capture_missing() {
   done
 
   if [[ $missing_any -eq 0 ]]; then
-    echo "No missing assets detected for: common, game_modes, world_boss, raid, trials, hero_switch"
+    echo "No missing assets detected for: common, game_modes, world_boss, raid, trials, expedition, hero_switch"
   fi
 }
 
@@ -338,6 +359,7 @@ menu() {
     "Capture World Boss required" \
     "Capture Raid required" \
     "Capture Trials required" \
+    "Capture Expedition required" \
     "Capture Hero Switch required" \
     "Capture missing (all defined groups)" \
     "Manual capture-element" \
@@ -366,18 +388,21 @@ menu() {
         capture_group trials
         ;;
       8)
-        capture_group hero_switch
+        capture_group expedition
         ;;
       9)
-        capture_missing
+        capture_group hero_switch
         ;;
       10)
+        capture_missing
+        ;;
+      11)
         read -r -p "Category (common/game_modes/pvp/...): " cat
         read -r -p "Name: " name
         read -r -p "Threshold (blank for default): " thr
         capture_one "$cat" "$name" "$thr"
         ;;
-      11)
+      12)
         break
         ;;
       *)
@@ -406,7 +431,7 @@ case "${1:-}" in
   missing)
     capture_missing
     ;;
-  global_lobby|common|game_modes|world_boss|raid|trials|hero_switch)
+  global_lobby|common|game_modes|world_boss|raid|trials|expedition|hero_switch)
     capture_group "$1"
     ;;
   element)

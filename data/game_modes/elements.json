@@ -22,12 +22,12 @@
     },
     "gauntleticon": {
       "roi": {
-        "x": 1713,
-        "y": 614,
-        "width": 89,
-        "height": 92
+        "x": 1273,
+        "y": 601,
+        "width": 129,
+        "height": 127
       },
-      "threshold": 0.92,
+      "threshold": 0.9,
       "match_mode": "gray"
     },
     "bossicon": {
@@ -68,6 +68,16 @@
         "height": 156
       },
       "threshold": 0.92,
+      "match_mode": "gray"
+    },
+    "expeditionicon": {
+      "roi": {
+        "x": 1238,
+        "y": 420,
+        "width": 178,
+        "height": 184
+      },
+      "threshold": 0.9,
       "match_mode": "gray"
     }
   }

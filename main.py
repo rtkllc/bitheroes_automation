@@ -18,6 +18,7 @@ from automation.cycle import FullCycleHeroesMode
 from automation.hero_switch import HeroSwitchMode
 from automation.hero_switch import HeroSwitchCycleMode
 from automation.loading_test import LoadingTestMode
+from automation.expedition import ExpeditionMode
 from core.context import AutomationContext
 
 
@@ -41,6 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
             "raid",
             "invasion",
             "trials",
+            "expedition",
             "hero_switch",
         ],
     )
@@ -60,6 +62,7 @@ def build_parser() -> argparse.ArgumentParser:
             "world_boss",
             "raid",
             "quest_raid",
+            "expedition",
             "cycle",
             "full_cycle",
             "hero_switch",
@@ -105,6 +108,8 @@ def main() -> int:
             return 0 if RaidMode(ctx).run() else 1
         if args.mode == "quest_raid":
             return 0 if QuestRaidMode(ctx).run() else 1
+        if args.mode == "expedition":
+            return 0 if ExpeditionMode(ctx).run() else 1
         if args.mode == "cycle":
             return 0 if CycleMode(ctx).run() else 1
         if args.mode == "full_cycle":

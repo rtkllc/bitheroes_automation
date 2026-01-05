@@ -34,9 +34,10 @@ HERO_SWITCH_LOBBY_STABLE_REQUIRED = 2
 WEEKLY_LOBBY_ICONS = [
     "pvpicon",
     # "gvgicon",
-    # "gauntleticon",
-    "invasionicon",
-    "trialsicon",
+    # "invasionicon",
+    "expeditionicon",
+    "gauntleticon",
+    # "trialsicon",
     "bossicon",
     # "raidicon",
 ]

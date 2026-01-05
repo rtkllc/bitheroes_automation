@@ -43,6 +43,7 @@ class AutomationContext:
             "raid",
             "invasion",
             "trials",
+            "expedition",
             "hero_switch",
         ]:
             specs = AutomationContext._load_elements_for_category(category)
@@ -137,6 +138,7 @@ def ensure_data_layout() -> None:
         "raid",
         "invasion",
         "trials",
+        "expedition",
         "hero_switch",
     ]:
         _ensure_dir(os.path.join(config.DATA_DIR, category))

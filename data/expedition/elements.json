@@ -1,0 +1,24 @@
+{
+  "elements": {
+    "zone": {
+      "roi": {
+        "x": 1101,
+        "y": 655,
+        "width": 187,
+        "height": 162
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    },
+    "enter": {
+      "roi": {
+        "x": 542,
+        "y": 836,
+        "width": 329,
+        "height": 129
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    }
+  }
+}

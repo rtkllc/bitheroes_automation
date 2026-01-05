@@ -15,6 +15,7 @@ Modes:
   gauntlet
   invasion
   trials
+  expedition
   world_boss
   raid
   quest_raid
@@ -51,6 +52,9 @@ case "$MODE" in
     ;;
   trials)
     exec python3 "$SCRIPT_DIR/main.py" run trials
+    ;;
+  expedition)
+    exec python3 "$SCRIPT_DIR/main.py" run expedition
     ;;
   world_boss)
     exec python3 "$SCRIPT_DIR/main.py" run world_boss

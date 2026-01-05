@@ -9,6 +9,7 @@ from automation.invasion import InvasionMode
 from automation.trials import TrialsMode
 from automation.gvg import GVGMode
 from automation.pvp import PVPMode
+from automation.expedition import ExpeditionMode
 from automation.raid import RaidMode
 from automation.world_boss import WorldBossMode
 from automation.hero_switch import HeroSwitchCycleMode
@@ -36,6 +37,7 @@ class CycleMode:
             "gauntleticon": ("gauntlet", lambda: GauntletMode(self._ctx).run()),
             "invasionicon": ("invasion", lambda: InvasionMode(self._ctx).run()),
             "trialsicon": ("trials", lambda: TrialsMode(self._ctx).run()),
+            "expeditionicon": ("expedition", lambda: ExpeditionMode(self._ctx).run()),
             "bossicon": ("world_boss", lambda: WorldBossMode(self._ctx).run()),
             "raidicon": ("raid", lambda: RaidMode(self._ctx).run()),
         }
