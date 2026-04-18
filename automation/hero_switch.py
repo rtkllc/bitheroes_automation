@@ -1,6 +1,8 @@
+import os
 import time
 from typing import Optional
 
+import cv2
 import pyautogui
 
 import config
@@ -26,6 +28,29 @@ class HeroSwitchMode:
         self._matcher = Matcher(ctx.game_zone, self._templates)
         self._unstuck = Unstuck(ctx, self._grabber, self._matcher, self._mouse)
         self._lobby = LobbyDetector(ctx, self._grabber, self._matcher)
+        self._debug_capture_dir: Optional[str] = None
+
+    def _start_debug_capture_session(self, step: str, current_idx: int, target_idx: int, attempt: int) -> str:
+        session_ts = time.strftime("%Y%m%d_%H%M%S")
+        capture_dir = os.path.join(
+            "debug",
+            "hero_switch",
+            f"{session_ts}_{step}_cur{current_idx}_tgt{target_idx}_attempt{attempt}",
+        )
+        os.makedirs(capture_dir, exist_ok=True)
+        logger.info(f"hero_switch_debug_capture_session dir={capture_dir}")
+        return capture_dir
+
+    def _capture_debug_frame(self, frame, label: str) -> Optional[str]:
+        if self._debug_capture_dir is None:
+            return None
+
+        ts_ms = int(time.time() * 1000)
+        safe_label = "".join(ch if (ch.isalnum() or ch in "_-.") else "_" for ch in label)[:80]
+        path = os.path.join(self._debug_capture_dir, f"{ts_ms}_{safe_label}.png")
+        cv2.imwrite(path, frame)
+        logger.info(f"hero_switch_debug_capture_saved path={path}")
+        return path
 
     def _match_any_hero_title_on_frame(self, frame) -> tuple[bool, Optional[int], float]:
         order = list(config.HERO_SWITCH_ORDER)
@@ -43,6 +68,54 @@ class HeroSwitchMode:
             return False, None, best_conf
 
         return True, best_idx, best_conf
+
+    def _verify_hero_profile_open_stable(
+        self,
+        checks: int = 5,
+        icon_expected_missing: bool = False,
+    ) -> tuple[bool, bool, Optional[int], float]:
+        icon_spec = self._ctx.maybe_get("hero_switch", "hero_small_icon")
+        opened_by_title = False
+        best_idx: Optional[int] = None
+        best_conf = -1.0
+
+        for i in range(checks):
+            frame = self._grabber.capture()
+
+            title_found, title_idx, title_conf = self._match_any_hero_title_on_frame(frame)
+            if title_found:
+                opened_by_title = True
+                best_idx = title_idx
+                best_conf = title_conf
+
+            icon_found: Optional[bool] = None
+            icon_conf: Optional[float] = None
+            if icon_spec is not None:
+                icon_res, icon_dbg = self._matcher.match(frame, icon_spec)
+                icon_found = icon_res.found
+                icon_conf = icon_dbg.best_confidence
+
+            profile_open = title_found
+            if (not title_found) and (icon_spec is not None) and icon_expected_missing:
+                profile_open = icon_found is False
+
+            inconsistent = (
+                title_found
+                and (icon_spec is not None)
+                and icon_expected_missing
+                and (icon_found is True)
+            )
+
+            logger.debug(
+                f"hero_profile_check open={profile_open} title_found={title_found} title_idx={title_idx} title_conf={title_conf:.3f} icon_expected_missing={icon_expected_missing} icon_found={icon_found} icon_conf={(icon_conf if icon_conf is not None else -1.0):.3f} inconsistent={inconsistent} check={i+1}/{checks}"
+            )
+
+            if (not profile_open) or inconsistent:
+                return False, False, None, -1.0
+
+            time.sleep(0.2)
+
+        return True, opened_by_title, best_idx, best_conf
 
     def run(self) -> bool:
         logger.info("hero_switch_start")
@@ -177,8 +250,20 @@ class HeroSwitchMode:
         x, y = self._hero_frame_click_point()
         verify_timeout_s = min(2.0, config.HERO_SWITCH_OPEN_PROFILE_TIMEOUT_SECONDS)
 
+        icon_spec = self._ctx.maybe_get("hero_switch", "hero_small_icon")
+
         for click_attempt in range(3):
             logger.info(f"open_profile click hero_frame x={x} y={y} attempt={click_attempt+1}/3")
+
+            baseline_icon_found = False
+            if icon_spec is not None:
+                pre = self._grabber.capture()
+                pre_icon_res, pre_icon_dbg = self._matcher.match(pre, icon_spec)
+                baseline_icon_found = pre_icon_res.found
+                logger.debug(
+                    f"open_profile baseline_icon found={pre_icon_res.found} conf={pre_icon_dbg.best_confidence:.3f} thr={pre_icon_dbg.threshold:.2f} roi={pre_icon_dbg.roi}"
+                )
+
             self._mouse.click(x, y)
             time.sleep(0.4)
 
@@ -186,16 +271,19 @@ class HeroSwitchMode:
             verify_attempt = 0
             while time.time() - start < verify_timeout_s:
                 verify_attempt += 1
-                frame = self._grabber.capture()
-                found, idx, conf = self._match_any_hero_title_on_frame(frame)
-                logger.debug(
-                    f"open_profile verify_present hero_title found={found} idx={idx} conf={conf:.3f} attempt={verify_attempt}"
+                opened, opened_by_title, idx, conf = self._verify_hero_profile_open_stable(
+                    checks=5,
+                    icon_expected_missing=baseline_icon_found,
                 )
-                if found:
-                    logger.info(f"open_profile_verified idx={idx} conf={conf:.3f}")
+                logger.debug(
+                    f"open_profile verify_present opened={opened} by_title={opened_by_title} idx={idx} conf={conf:.3f} attempt={verify_attempt}"
+                )
+                if opened:
+                    logger.info(
+                        f"open_profile_verified by={'title' if opened_by_title else 'icon'} idx={idx} conf={conf:.3f}"
+                    )
                     time.sleep(0.4)
                     return True
-                time.sleep(0.2)
 
         logger.warning("open_profile_verify_timeout")
         return False
@@ -245,6 +333,11 @@ class HeroSwitchMode:
         logger.info("hero_switch_open_selector")
         menu_spec = self._ctx.get("hero_switch", "hero_menu")
         title_spec = self._ctx.get("hero_switch", "your_heroes_title")
+        icon_spec = self._ctx.maybe_get("hero_switch", "hero_small_icon")
+        menu_clicks = 0
+
+        if self._debug_capture_dir is not None:
+            self._capture_debug_frame(self._grabber.capture(), label="open_selector_00_enter")
 
         start = time.time()
         attempt = 0
@@ -253,15 +346,44 @@ class HeroSwitchMode:
             attempt += 1
             frame = self._grabber.capture()
 
+            if attempt == 1 and self._debug_capture_dir is not None:
+                self._capture_debug_frame(frame, label="open_selector_01_first_attempt")
+
             hero_title_found, hero_title_idx, hero_title_conf = self._match_any_hero_title_on_frame(frame)
             logger.debug(
                 f"open_selector guard hero_title found={hero_title_found} idx={hero_title_idx} conf={hero_title_conf:.3f} attempt={attempt}"
             )
-            if (not hero_title_found) and (attempt % 10 == 0):
+
+            if not hero_title_found:
                 x, y = self._hero_frame_click_point()
-                logger.warning(f"open_selector_guard_missing_title click hero_frame x={x} y={y}")
+                logger.warning(f"open_selector_profile_closed click hero_frame x={x} y={y} attempt={attempt}")
+
+                baseline_icon_found = False
+                if icon_spec is not None:
+                    pre_icon_res, pre_icon_dbg = self._matcher.match(frame, icon_spec)
+                    baseline_icon_found = pre_icon_res.found
+                    logger.debug(
+                        f"open_selector baseline_icon found={pre_icon_res.found} conf={pre_icon_dbg.best_confidence:.3f} thr={pre_icon_dbg.threshold:.2f} roi={pre_icon_dbg.roi} attempt={attempt}"
+                    )
+
+                if self._debug_capture_dir is not None:
+                    self._capture_debug_frame(frame, label=f"open_selector_before_click_hero_frame_attempt{attempt}")
                 self._mouse.click(x, y)
                 time.sleep(0.4)
+                if self._debug_capture_dir is not None:
+                    self._capture_debug_frame(self._grabber.capture(), label=f"open_selector_after_click_hero_frame_attempt{attempt}")
+
+                opened, opened_by_title, idx, conf = self._verify_hero_profile_open_stable(
+                    checks=5,
+                    icon_expected_missing=baseline_icon_found,
+                )
+                logger.debug(
+                    f"open_selector post_hero_frame_click opened={opened} by_title={opened_by_title} idx={idx} conf={conf:.3f} attempt={attempt}"
+                )
+                if not opened:
+                    time.sleep(0.2)
+                    continue
+                frame = self._grabber.capture()
 
             title_res, title_dbg = self._matcher.match(frame, title_spec)
             logger.debug(
@@ -276,8 +398,16 @@ class HeroSwitchMode:
                 f"open_selector match hero_menu found={res.found} conf={dbg.best_confidence:.3f} thr={dbg.threshold:.2f} roi={dbg.roi} ms={dbg.duration_ms:.1f} attempt={attempt}"
             )
             if res.found and res.x is not None and res.y is not None:
+                menu_clicks += 1
+                if menu_clicks > 3:
+                    logger.warning(f"open_selector_menu_click_limit_reached clicks={menu_clicks}")
+                    return False
                 logger.info(f"open_selector click hero_menu x={res.x} y={res.y} conf={res.confidence:.3f}")
+                if self._debug_capture_dir is not None:
+                    self._capture_debug_frame(frame, label=f"open_selector_before_click_hero_menu_attempt{attempt}")
                 self._mouse.click(res.x, res.y)
+                if self._debug_capture_dir is not None:
+                    self._capture_debug_frame(self._grabber.capture(), label=f"open_selector_after_click_hero_menu_attempt{attempt}")
 
                 verify_start = time.time()
                 verify_attempt = 0
@@ -309,6 +439,8 @@ class HeroSwitchMode:
             time.sleep(0.2)
 
         logger.warning("hero_switch_open_selector_timeout")
+        if self._debug_capture_dir is not None:
+            self._capture_debug_frame(self._grabber.capture(), label="open_selector_timeout")
         return False
 
     def _select_hero_on_selector(self, current_idx: int, target_idx: int) -> bool:
@@ -482,26 +614,42 @@ class HeroSwitchCycleMode(HeroSwitchMode):
                 f"hero_switch_cycle_attempt attempt={attempt+1}/{max_attempts} current={current_idx} target={target_idx}"
             )
 
+            self._debug_capture_dir = self._start_debug_capture_session(
+                step="single_step",
+                current_idx=current_idx,
+                target_idx=target_idx,
+                attempt=attempt + 1,
+            )
+            self._capture_debug_frame(self._grabber.capture(), label="00_start")
+
             if not self._open_hero_selector():
+                self._capture_debug_frame(self._grabber.capture(), label="open_selector_failed")
                 continue
 
             if not self._select_hero_on_selector(current_idx=current_idx, target_idx=target_idx):
+                self._capture_debug_frame(self._grabber.capture(), label="select_hero_failed")
                 continue
 
             if not self._click_confirm():
+                self._capture_debug_frame(self._grabber.capture(), label="click_confirm_failed")
                 continue
 
             if not self._monitor_loading_after_confirm():
+                self._capture_debug_frame(self._grabber.capture(), label="monitor_loading_failed")
                 continue
 
             if self._verify_expected_hero(expected_idx=target_idx, timeout_s=verify_timeout_s):
                 logger.info(f"hero_switch_cycle_verified expected={target_idx}")
+                self._capture_debug_frame(self._grabber.capture(), label="verified_ok")
+                self._debug_capture_dir = None
                 return True
 
             logger.warning(f"hero_switch_cycle_verify_failed expected={target_idx}")
+            self._capture_debug_frame(self._grabber.capture(), label="verify_failed")
             time.sleep(0.5)
 
         logger.warning(f"hero_switch_cycle_failed expected={target_idx}")
+        self._debug_capture_dir = None
         return False
 
     def _verify_expected_hero(self, expected_idx: int, timeout_s: float) -> bool:

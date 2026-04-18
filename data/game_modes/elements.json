@@ -2,80 +2,80 @@
   "elements": {
     "pvpicon": {
       "roi": {
-        "x": -2,
-        "y": 144,
-        "width": 164,
-        "height": 157
+        "x": 4,
+        "y": 97,
+        "width": 99,
+        "height": 94
       },
-      "threshold": 0.92,
+      "threshold": 0.9,
       "match_mode": "gray"
     },
     "gvgicon": {
       "roi": {
-        "x": 1705,
-        "y": 455,
-        "width": 115,
-        "height": 114
+        "x": 905,
+        "y": 270,
+        "width": 109,
+        "height": 113
       },
-      "threshold": 0.92,
+      "threshold": 0.9,
       "match_mode": "gray"
     },
     "gauntleticon": {
       "roi": {
-        "x": 1273,
-        "y": 601,
-        "width": 129,
-        "height": 127
+        "x": 914,
+        "y": 378,
+        "width": 98,
+        "height": 99
       },
       "threshold": 0.9,
       "match_mode": "gray"
     },
     "bossicon": {
       "roi": {
-        "x": 6,
-        "y": 297,
-        "width": 130,
-        "height": 135
+        "x": 11,
+        "y": 194,
+        "width": 85,
+        "height": 83
       },
-      "threshold": 0.92,
+      "threshold": 0.9,
       "match_mode": "gray"
     },
     "raidicon": {
       "roi": {
-        "x": 14,
-        "y": 427,
-        "width": 131,
-        "height": 129
+        "x": 17,
+        "y": 284,
+        "width": 78,
+        "height": 86
       },
-      "threshold": 0.92,
+      "threshold": 0.9,
       "match_mode": "gray"
     },
     "trialsicon": {
       "roi": {
-        "x": 1262,
-        "y": 581,
-        "width": 140,
-        "height": 154
+        "x": 924,
+        "y": 378,
+        "width": 80,
+        "height": 82
       },
-      "threshold": 0.92,
+      "threshold": 0.9,
       "match_mode": "gray"
     },
     "invasionicon": {
       "roi": {
-        "x": 1256,
-        "y": 442,
-        "width": 143,
-        "height": 156
+        "x": 920,
+        "y": 281,
+        "width": 92,
+        "height": 91
       },
-      "threshold": 0.92,
+      "threshold": 0.9,
       "match_mode": "gray"
     },
     "expeditionicon": {
       "roi": {
-        "x": 1238,
-        "y": 420,
-        "width": 178,
-        "height": 184
+        "x": 905,
+        "y": 267,
+        "width": 113,
+        "height": 124
       },
       "threshold": 0.9,
       "match_mode": "gray"

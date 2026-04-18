@@ -36,13 +36,13 @@ WEEKLY_LOBBY_ICONS = [
     # "gvgicon",
     # "invasionicon",
     "expeditionicon",
-    "gauntleticon",
-    # "trialsicon",
+    # "gauntleticon",
+    "trialsicon",
     "bossicon",
     # "raidicon",
 ]
 
-BATTLE_DOWNTIME_SECONDS = 60
+BATTLE_DOWNTIME_SECONDS = 30
 
 QUICK_BATTLE_DOWNTIME_SECONDS = 0
 

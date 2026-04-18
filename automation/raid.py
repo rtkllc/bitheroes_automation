@@ -32,17 +32,26 @@ class RaidMode:
         if not self._ensure_lobby():
             return False
 
-        if not self._enter_mode():
-            return False
+        max_setup_retries = 2
+        setup_attempt = 0
+        while True:
+            if not self._enter_mode():
+                return False
 
-        setup_status = self._advance_to_battle_setup()
-        if setup_status == "out_of_tickets":
-            logger.info("out_of_tickets")
-            self._handle_out_of_tickets_exit()
-            return True
-        if setup_status != "started":
+            setup_status = self._advance_to_battle_setup()
+            if setup_status == "out_of_tickets":
+                logger.info("out_of_tickets")
+                self._handle_out_of_tickets_exit()
+                return True
+            if setup_status == "started":
+                break
+
+            setup_attempt += 1
             self._unstuck.run("raid_setup_failed")
-            return False
+            if setup_attempt > max_setup_retries:
+                return False
+            if not self._ensure_lobby():
+                return False
 
         runs = 0
         while True:

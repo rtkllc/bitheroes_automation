@@ -161,18 +161,18 @@ class ExpeditionMode:
                 _post_click_cooldown(zone_spec, step="setup_click_zone")
                 return "ready"
 
-            if close_spec is not None:
-                close_results, close_dbg = out["close"]
-                logger.debug(
-                    f"setup match_all close found={len(close_results) > 0} conf={close_dbg.best_confidence:.3f} thr={close_dbg.threshold:.2f} roi={close_dbg.roi} ms={close_dbg.duration_ms:.1f}"
-                )
-                if close_results:
-                    logger.info("setup press_esc close")
-                    pyautogui.press("esc")
-                    last_action = "close"
-                    last_action_ts = now
-                    _post_click_cooldown(close_spec, step="setup_press_esc_close")
-                    continue
+            # if close_spec is not None:
+            #     close_results, close_dbg = out["close"]
+            #     logger.debug(
+            #         f"setup match_all close found={len(close_results) > 0} conf={close_dbg.best_confidence:.3f} thr={close_dbg.threshold:.2f} roi={close_dbg.roi} ms={close_dbg.duration_ms:.1f}"
+            #     )
+            #     if close_results:
+            #         logger.info("setup press_esc close")
+            #         pyautogui.press("esc")
+            #         last_action = "close"
+            #         last_action_ts = now
+            #         _post_click_cooldown(close_spec, step="setup_press_esc_close")
+            #         continue
 
             time.sleep(config.BATCH_MATCH_FRAME_SLEEP_SECONDS)
 
