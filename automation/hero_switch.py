@@ -54,12 +54,20 @@ class HeroSwitchMode:
 
     def _match_any_hero_title_on_frame(self, frame) -> tuple[bool, Optional[int], float]:
         order = list(config.HERO_SWITCH_ORDER)
+
+        requests = []
+        for idx in order:
+            spec = self._ctx.get("hero_switch", f"hero_{idx}_title")
+            requests.append((f"hero_{idx}_title", spec, "one", 0))
+
+        out = self._matcher.match_batch(frame, requests)
+
         best_idx: Optional[int] = None
         best_conf = -1.0
 
         for idx in order:
-            spec = self._ctx.get("hero_switch", f"hero_{idx}_title")
-            res, dbg = self._matcher.match(frame, spec)
+            key = f"hero_{idx}_title"
+            res, dbg = out[key]
             if res.found and dbg.best_confidence > best_conf:
                 best_conf = dbg.best_confidence
                 best_idx = idx
@@ -298,12 +306,19 @@ class HeroSwitchMode:
             attempt += 1
             frame = self._grabber.capture()
 
+            requests = []
+            for idx in order:
+                spec = self._ctx.get("hero_switch", f"hero_{idx}_title")
+                requests.append((f"hero_{idx}_title", spec, "one", 0))
+
+            out = self._matcher.match_batch(frame, requests)
+
             best_idx: Optional[int] = None
             best_conf = -1.0
 
             for idx in order:
-                spec = self._ctx.get("hero_switch", f"hero_{idx}_title")
-                res, dbg = self._matcher.match(frame, spec)
+                key = f"hero_{idx}_title"
+                res, dbg = out[key]
                 logger.debug(
                     f"detect_current_hero match hero_{idx}_title found={res.found} conf={dbg.best_confidence:.3f} thr={dbg.threshold:.2f} roi={dbg.roi} ms={dbg.duration_ms:.1f} attempt={attempt}"
                 )
@@ -464,7 +479,14 @@ class HeroSwitchMode:
             attempt += 1
             frame = self._grabber.capture()
 
-            title_res, title_dbg = self._matcher.match(frame, title_spec)
+            requests = [
+                ("title", title_spec, "one", 0),
+                ("target", target_spec, "one", 0),
+                ("knob", knob_spec, "one", 0),
+            ]
+            out = self._matcher.match_batch(frame, requests)
+
+            title_res, title_dbg = out["title"]
             logger.debug(
                 f"selector_guard match your_heroes_title found={title_res.found} conf={title_dbg.best_confidence:.3f} thr={title_dbg.threshold:.2f} attempt={attempt}"
             )
@@ -476,13 +498,13 @@ class HeroSwitchMode:
             else:
                 guard_misses = 0
 
-            res, dbg = self._matcher.match(frame, target_spec)
+            target_res, target_dbg = out["target"]
             logger.debug(
-                f"find_target match hero_{target_idx}_name found={res.found} conf={dbg.best_confidence:.3f} thr={dbg.threshold:.2f} roi={dbg.roi} ms={dbg.duration_ms:.1f} attempt={attempt} drags={drags}"
+                f"find_target match hero_{target_idx}_name found={target_res.found} conf={target_dbg.best_confidence:.3f} thr={target_dbg.threshold:.2f} roi={target_dbg.roi} ms={target_dbg.duration_ms:.1f} attempt={attempt} drags={drags}"
             )
-            if res.found and res.x is not None and res.y is not None:
-                logger.info(f"select_target click hero_{target_idx}_name x={res.x} y={res.y} conf={res.confidence:.3f}")
-                self._mouse.click(res.x, res.y)
+            if target_res.found and target_res.x is not None and target_res.y is not None:
+                logger.info(f"select_target click hero_{target_idx}_name x={target_res.x} y={target_res.y} conf={target_res.confidence:.3f}")
+                self._mouse.click(target_res.x, target_res.y)
 
                 verify_start = time.time()
                 verify_attempt = 0
@@ -505,7 +527,7 @@ class HeroSwitchMode:
                 logger.warning(f"find_target_exhausted drags={drags} max={config.HERO_SWITCH_SCROLL_MAX_DRAGS}")
                 return False
 
-            knob_res, knob_dbg = self._matcher.match(frame, knob_spec)
+            knob_res, knob_dbg = out["knob"]
             logger.debug(
                 f"scroll_knob match scroll_knob found={knob_res.found} conf={knob_dbg.best_confidence:.3f} thr={knob_dbg.threshold:.2f} roi={knob_dbg.roi} ms={knob_dbg.duration_ms:.1f} attempt={attempt}"
             )

@@ -177,33 +177,51 @@ class WorldBossMode:
         return False
 
     def _summon_sequence(self) -> str:
+        logger.debug("[TIMING] _summon_sequence START")
+        t0 = time.time()
+
+        logger.debug("[TIMING] summon_medium START")
         if not self._click_expected_verify_gone(
             "world_boss",
             "summon_medium",
             step="click_summon_medium",
             timeout_s=10,
         ):
+            logger.debug(f"[TIMING] summon_medium FAILED after {time.time()-t0:.3f}s")
             return "failed"
+        logger.debug(f"[TIMING] summon_medium DONE in {time.time()-t0:.3f}s")
 
+        t1 = time.time()
+        logger.debug("[TIMING] summon_large START")
         if not self._click_expected_verify_gone(
             "world_boss",
             "summon_large",
             step="click_summon_large",
             timeout_s=10,
         ):
+            logger.debug(f"[TIMING] summon_large FAILED after {time.time()-t1:.3f}s")
             return "failed"
+        logger.debug(f"[TIMING] summon_large DONE in {time.time()-t1:.3f}s")
 
+        t2 = time.time()
+        logger.debug("[TIMING] summon_small START")
         if not self._click_expected_verify_gone(
             "world_boss",
             "summon_small",
             step="click_summon_small",
             timeout_s=10,
         ):
+            logger.debug(f"[TIMING] summon_small FAILED after {time.time()-t2:.3f}s")
             return "failed"
+        logger.debug(f"[TIMING] summon_small DONE in {time.time()-t2:.3f}s")
 
+        t3 = time.time()
+        logger.debug("[TIMING] check_out_of_tickets START")
         if self._is_out_of_tickets():
+            logger.debug(f"[TIMING] out_of_tickets detected after {time.time()-t3:.3f}s")
             self._handle_out_of_tickets_during_summon()
             return "out_of_tickets"
+        logger.debug(f"[TIMING] _summon_sequence COMPLETE total={time.time()-t0:.3f}s")
 
         return "ok"
 
@@ -229,31 +247,49 @@ class WorldBossMode:
         spec = self._ctx.get(category, name)
         start = time.time()
         attempt = 0
+        logger.debug(f"[TIMING] _click_expected_verify_gone name={name} START")
 
         while time.time() - start < timeout_s:
             attempt += 1
+            t_capture = time.time()
             frame = self._grabber.capture()
+            logger.debug(f"[TIMING] capture took {time.time()-t_capture:.3f}s")
+
+            t_match = time.time()
             res, dbg = self._matcher.match(frame, spec)
+            logger.debug(f"[TIMING] match took {time.time()-t_match:.3f}s")
             logger.debug(
                 f"{step} match {name} found={res.found} conf={dbg.best_confidence:.3f} thr={dbg.threshold:.2f} roi={dbg.roi} ms={dbg.duration_ms:.1f} attempt={attempt}"
             )
             if res.found and res.x is not None and res.y is not None:
                 logger.info(f"{step} click {name} x={res.x} y={res.y} conf={res.confidence:.3f}")
                 for verify_attempt in range(3):
+                    t_click = time.time()
                     self._mouse.click(res.x, res.y, park=park_after_click)
-                    time.sleep(0.4)
+                    logger.debug(f"[TIMING] mouse.click took {time.time()-t_click:.3f}s")
 
+                    t_capture2 = time.time()
                     frame2 = self._grabber.capture()
+                    logger.debug(f"[TIMING] capture2 took {time.time()-t_capture2:.3f}s")
+
+                    t_match2 = time.time()
                     res2, dbg2 = self._matcher.match(frame2, spec)
+                    logger.debug(f"[TIMING] match2 took {time.time()-t_match2:.3f}s")
                     logger.debug(
                         f"{step} verify_gone {name} found={res2.found} conf={dbg2.best_confidence:.3f} thr={dbg2.threshold:.2f} roi={dbg2.roi} ms={dbg2.duration_ms:.1f} attempt={verify_attempt+1}/3"
                     )
                     if not res2.found:
+                        logger.debug(f"[TIMING] _click_expected_verify_gone name={name} SUCCESS total={time.time()-start:.3f}s")
                         return True
+                    t_sleep = time.time()
+                    time.sleep(0.1)
+                    logger.debug(f"[TIMING] sleep(0.1) took {time.time()-t_sleep:.3f}s")
                 continue
+            t_sleep2 = time.time()
             time.sleep(0.2)
+            logger.debug(f"[TIMING] sleep(0.2) took {time.time()-t_sleep2:.3f}s")
 
-        logger.warning(f"{step} timeout name={name} timeout_s={timeout_s}")
+        logger.warning(f"{step} timeout name={name} timeout_s={timeout_s} total={time.time()-start:.3f}s")
         return False
 
     def _advance_world_boss_lobby(self) -> str:
@@ -275,7 +311,7 @@ class WorldBossMode:
         no_core_streak = 0
 
         def _post_click_cooldown(spec, step: str) -> None:
-            end = time.time() + 1.0
+            end = time.time() + config.POST_CLICK_COOLDOWN_SECONDS
             verify_attempt = 0
             while time.time() < end:
                 verify_attempt += 1
@@ -286,11 +322,16 @@ class WorldBossMode:
                 )
                 if not res2.found:
                     return
-                time.sleep(0.1)
+                time.sleep(config.POST_CLICK_VERIFY_POLL_INTERVAL_SECONDS)
 
         while time.time() - start < 120:
             attempt += 1
+            t_loop_start = time.time()
+            logger.debug(f"[TIMING] battle loop attempt={attempt} START")
+
+            t_capture = time.time()
             frame = self._grabber.capture()
+            logger.debug(f"[TIMING] capture took {time.time()-t_capture:.3f}s")
 
             core_specs = [
                 ("start", start_spec, "one", 0),
@@ -302,7 +343,9 @@ class WorldBossMode:
             if exit_title_spec is not None:
                 core_specs.append(("exit_title", exit_title_spec, "one", 0))
 
+            t_batch = time.time()
             core_out = self._matcher.match_batch(frame, core_specs)
+            logger.debug(f"[TIMING] match_batch took {time.time()-t_batch:.3f}s")
 
             start_res, start_dbg = core_out["start"]
             logger.debug(
@@ -400,7 +443,6 @@ class WorldBossMode:
                 )
                 for verify_attempt in range(3):
                     self._mouse.click(regroup_res.x, regroup_res.y, park=True)
-                    time.sleep(0.4)
 
                     frame2 = self._grabber.capture()
                     res2, dbg2 = self._matcher.match(frame2, regroup_spec)
@@ -409,19 +451,26 @@ class WorldBossMode:
                     )
                     if not res2.found:
                         return "run_complete"
+                    time.sleep(0.1)
                 last_action = "regroup"
                 last_action_ts = now
                 continue
 
             if start_res.found and start_res.x is not None and start_res.y is not None:
-                if last_action == "start" and now - last_action_ts < 0.35:
-                    time.sleep(0.1)
+                if last_action == "start" and now - last_action_ts < 1.5:
+                    logger.debug("[TIMING] start button detected but throttled (1.5s cooldown)")
+                    time.sleep(0.2)
                     continue
                 logger.info(f"wb click start x={start_res.x} y={start_res.y} conf={start_res.confidence:.3f}")
+                t_click = time.time()
                 self._mouse.click(start_res.x, start_res.y, park=True)
+                logger.debug(f"[TIMING] mouse.click(start) took {time.time()-t_click:.3f}s")
                 last_action = "start"
                 last_action_ts = now
+                t_cooldown = time.time()
                 _post_click_cooldown(start_spec, step="wb_click_start")
+                logger.debug(f"[TIMING] _post_click_cooldown took {time.time()-t_cooldown:.3f}s")
+                logger.debug(f"[TIMING] battle loop iteration total={time.time()-t_loop_start:.3f}s")
                 continue
 
             if not core_found and no_core_streak >= config.BATCH_MATCH_NO_CORE_STREAK_BEFORE_FALLBACK:
@@ -431,10 +480,16 @@ class WorldBossMode:
                     last_action = "close"
                     last_action_ts = now
                     _post_click_cooldown(close_spec, step="wb_press_esc_close")
+                    logger.debug(f"[TIMING] battle loop iteration total={time.time()-t_loop_start:.3f}s (close action)")
                     continue
 
+            logger.debug(f"[TIMING] no action taken, core_found={core_found}, sleeping {config.BATCH_MATCH_FRAME_SLEEP_SECONDS}s")
+            t_sleep = time.time()
             time.sleep(config.BATCH_MATCH_FRAME_SLEEP_SECONDS)
+            logger.debug(f"[TIMING] sleep took {time.time()-t_sleep:.3f}s")
+            logger.debug(f"[TIMING] battle loop iteration total={time.time()-t_loop_start:.3f}s (no action)")
 
+        logger.warning(f"[TIMING] battle loop TIMEOUT after {time.time()-start:.3f}s")
         return "failed"
 
     def _click_expected(self, category: str, name: str, step: str, timeout_s: float) -> bool:
@@ -452,7 +507,7 @@ class WorldBossMode:
             if res.found and res.x is not None and res.y is not None:
                 logger.info(f"{step} click {name} x={res.x} y={res.y} conf={res.confidence:.3f}")
                 self._mouse.click(res.x, res.y)
-                end = time.time() + 1.0
+                end = time.time() + config.POST_CLICK_COOLDOWN_SECONDS
                 verify_attempt = 0
                 while time.time() < end:
                     verify_attempt += 1
@@ -463,7 +518,7 @@ class WorldBossMode:
                     )
                     if not res2.found:
                         break
-                    time.sleep(0.1)
+                    time.sleep(config.POST_CLICK_VERIFY_POLL_INTERVAL_SECONDS)
                 return True
             time.sleep(0.2)
 

@@ -2,10 +2,10 @@
   "elements": {
     "zone": {
       "roi": {
-        "x": 741,
-        "y": 390,
-        "width": 187,
-        "height": 172
+        "x": 419,
+        "y": 306,
+        "width": 183,
+        "height": 157
       },
       "threshold": 0.9,
       "match_mode": "gray"

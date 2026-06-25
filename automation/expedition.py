@@ -85,7 +85,7 @@ class ExpeditionMode:
         last_action_ts = 0.0
 
         def _post_click_cooldown(spec, step: str) -> None:
-            end = time.time() + 1.0
+            end = time.time() + config.POST_CLICK_COOLDOWN_SECONDS
             verify_attempt = 0
             while time.time() < end:
                 verify_attempt += 1
@@ -96,7 +96,7 @@ class ExpeditionMode:
                 )
                 if not res2.found:
                     return
-                time.sleep(0.1)
+                time.sleep(config.POST_CLICK_VERIFY_POLL_INTERVAL_SECONDS)
 
         while time.time() - start < 30:
             attempt += 1
@@ -192,7 +192,7 @@ class ExpeditionMode:
         consecutive_none = 0
 
         def _post_click_cooldown(spec, step: str) -> None:
-            end = time.time() + 1.0
+            end = time.time() + config.POST_CLICK_COOLDOWN_SECONDS
             verify_attempt = 0
             while time.time() < end:
                 verify_attempt += 1
@@ -203,7 +203,7 @@ class ExpeditionMode:
                 )
                 if not res2.found:
                     return
-                time.sleep(0.1)
+                time.sleep(config.POST_CLICK_VERIFY_POLL_INTERVAL_SECONDS)
 
         while time.time() - start < 30:
             attempt += 1
@@ -323,7 +323,7 @@ class ExpeditionMode:
         attempt = 0
 
         def _post_click_cooldown(spec, step: str) -> None:
-            end = time.time() + 1.0
+            end = time.time() + config.POST_CLICK_COOLDOWN_SECONDS
             verify_attempt = 0
             while time.time() < end:
                 verify_attempt += 1
@@ -334,7 +334,7 @@ class ExpeditionMode:
                 )
                 if not res2.found:
                     return
-                time.sleep(0.1)
+                time.sleep(config.POST_CLICK_VERIFY_POLL_INTERVAL_SECONDS)
 
         while True:
             attempt += 1

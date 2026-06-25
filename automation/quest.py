@@ -65,11 +65,11 @@ class QuestMode:
             time.sleep(0.5)
 
             if fail_spec is not None:
-                for attempt in range(5):
+                for attempt in range(15):
                     frame2 = self._grabber.capture()
                     fail_res, fail_dbg = self._matcher.match(frame2, fail_spec)
                     logger.debug(
-                        f"check_fail_title found={fail_res.found} conf={fail_dbg.best_confidence:.3f} thr={fail_dbg.threshold:.2f} attempt={attempt+1}/5"
+                        f"check_fail_title found={fail_res.found} conf={fail_dbg.best_confidence:.3f} thr={fail_dbg.threshold:.2f} attempt={attempt+1}/15"
                     )
                     if fail_res.found:
                         logger.info("out_of_tickets")

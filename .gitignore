@@ -1,5 +1,4 @@
 # Logs / debug output
-logs/
 debug/
 
 # Python bytecode / caches
