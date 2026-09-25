@@ -2,10 +2,10 @@
   "elements": {
     "play": {
       "roi": {
-        "x": 616,
-        "y": 288,
-        "width": 174,
-        "height": 131
+        "x": 1058,
+        "y": 506,
+        "width": 246,
+        "height": 184
       },
       "threshold": 0.9,
       "match_mode": "gray"

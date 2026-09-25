@@ -2,20 +2,20 @@
   "elements": {
     "zone": {
       "roi": {
-        "x": 419,
-        "y": 306,
-        "width": 183,
-        "height": 157
+        "x": 723,
+        "y": 539,
+        "width": 279,
+        "height": 238
       },
       "threshold": 0.9,
       "match_mode": "gray"
     },
     "enter": {
       "roi": {
-        "x": 406,
-        "y": 537,
-        "width": 210,
-        "height": 96
+        "x": 706,
+        "y": 940,
+        "width": 293,
+        "height": 85
       },
       "threshold": 0.9,
       "match_mode": "gray"

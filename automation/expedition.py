@@ -294,19 +294,8 @@ class ExpeditionMode:
                         _post_click_cooldown(fail_spec, step="prebattle_press_esc")
                         return "out_of_tickets"
 
-                if close_spec is not None:
-                    close_results, close_dbg = out["close"]
-                    logger.debug(
-                        f"prebattle match_all close found={len(close_results) > 0} conf={close_dbg.best_confidence:.3f} thr={close_dbg.threshold:.2f} roi={close_dbg.roi} ms={close_dbg.duration_ms:.1f}"
-                    )
-                    if close_results:
-                        logger.info("prebattle press_esc close")
-                        pyautogui.press("esc")
-                        last_action = "close"
-                        last_action_ts = now
-                        consecutive_none = 0
-                        _post_click_cooldown(close_spec, step="prebattle_press_esc_close")
-                        continue
+                # Don't close buttons during battle transition - they might be part of battle interface
+                # Just assume battle has started if core elements are gone
 
             if consecutive_none >= config.BATCH_MATCH_NO_CORE_STREAK_BEFORE_FALLBACK:
                 logger.info("prebattle transitions_gone assuming_battle_started")

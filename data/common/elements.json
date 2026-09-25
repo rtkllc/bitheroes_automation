@@ -2,72 +2,72 @@
   "elements": {
     "close": {
       "roi": {
-        "x": 657,
-        "y": 31,
-        "width": 325,
-        "height": 275
+        "x": 1116,
+        "y": 73,
+        "width": 498,
+        "height": 280
       },
       "threshold": 0.9,
       "match_mode": "gray"
     },
     "fail_title": {
       "roi": {
-        "x": 388,
-        "y": 158,
-        "width": 243,
-        "height": 75
+        "x": 652,
+        "y": 267,
+        "width": 410,
+        "height": 132
       },
-      "threshold": 0.9,
+      "threshold": 0.85,
       "match_mode": "gray"
     },
     "accept": {
       "roi": {
-        "x": 542,
-        "y": 551,
-        "width": 245,
-        "height": 78
+        "x": 925,
+        "y": 945,
+        "width": 374,
+        "height": 100
       },
-      "threshold": 0.9,
+      "threshold": 0.85,
       "match_mode": "gray"
     },
     "town": {
       "roi": {
-        "x": 334,
-        "y": 562,
-        "width": 403,
-        "height": 90
+        "x": 461,
+        "y": 939,
+        "width": 849,
+        "height": 163
       },
-      "threshold": 0.9,
+      "threshold": 0.85,
       "match_mode": "gray"
     },
     "play": {
       "roi": {
-        "x": 628,
-        "y": 296,
-        "width": 148,
-        "height": 105
+        "x": 1054,
+        "y": 499,
+        "width": 251,
+        "height": 179
       },
-      "threshold": 0.9,
+      "threshold": 0.85,
       "match_mode": "gray"
     },
     "fight": {
       "roi": {
-        "x": 683,
-        "y": 223,
-        "width": 190,
-        "height": 288
+        "x": 1165,
+        "y": 733,
+        "width": 252,
+        "height": 100
       },
-      "threshold": 0.9,
+      "threshold": 0.85,
       "match_mode": "gray"
     },
     "exit_title": {
       "roi": {
-        "x": 389,
-        "y": 155,
-        "width": 244,
-        "height": 81
+        "x": 649,
+        "y": 264,
+        "width": 412,
+        "height": 131
       },
-      "threshold": 0.9,
+      "threshold": 0.85,
       "match_mode": "gray"
     }
   }

@@ -3,6 +3,13 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+# Use virtual environment Python if available, otherwise system Python
+if [[ -f "$SCRIPT_DIR/.venv/bin/python" ]]; then
+  PYTHON="$SCRIPT_DIR/.venv/bin/python"
+else
+  PYTHON="python3"
+fi
+
 usage() {
   cat <<'EOF'
 Usage:
@@ -36,49 +43,49 @@ MODE="$1"
 
 case "$MODE" in
   pvp)
-    exec python3 "$SCRIPT_DIR/main.py" run pvp
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run pvp
     ;;
   quest)
-    exec python3 "$SCRIPT_DIR/main.py" run quest
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run quest
     ;;
   gvg)
-    exec python3 "$SCRIPT_DIR/main.py" run gvg
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run gvg
     ;;
   gauntlet)
-    exec python3 "$SCRIPT_DIR/main.py" run gauntlet
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run gauntlet
     ;;
   invasion)
-    exec python3 "$SCRIPT_DIR/main.py" run invasion
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run invasion
     ;;
   trials)
-    exec python3 "$SCRIPT_DIR/main.py" run trials
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run trials
     ;;
   expedition)
-    exec python3 "$SCRIPT_DIR/main.py" run expedition
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run expedition
     ;;
   world_boss)
-    exec python3 "$SCRIPT_DIR/main.py" run world_boss
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run world_boss
     ;;
   raid)
-    exec python3 "$SCRIPT_DIR/main.py" run raid
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run raid
     ;;
   quest_raid)
-    exec python3 "$SCRIPT_DIR/main.py" run quest_raid
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run quest_raid
     ;;
   cycle)
-    exec python3 "$SCRIPT_DIR/main.py" run cycle
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run cycle
     ;;
   full_cycle)
-    exec python3 "$SCRIPT_DIR/main.py" run full_cycle
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run full_cycle
     ;;
   hero_switch)
-    exec python3 "$SCRIPT_DIR/main.py" run hero_switch
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run hero_switch
     ;;
   hero_switch_cycle)
-    exec python3 "$SCRIPT_DIR/main.py" run hero_switch_cycle
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run hero_switch_cycle
     ;;
   loading_test)
-    exec python3 "$SCRIPT_DIR/main.py" run loading_test
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" run loading_test
     ;;
   trials|boss)
     echo "Mode '$MODE' is not implemented in bh_v4 yet."

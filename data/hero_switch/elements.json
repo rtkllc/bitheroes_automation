@@ -1,0 +1,124 @@
+{
+  "elements": {
+    "hero_0_title": {
+      "roi": {
+        "x": 523,
+        "y": 46,
+        "width": 679,
+        "height": 131
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    },
+    "hero_0_name": {
+      "roi": {
+        "x": 258,
+        "y": 676,
+        "width": 867,
+        "height": 104
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    },
+    "hero_1_title": {
+      "roi": {
+        "x": 520,
+        "y": 49,
+        "width": 680,
+        "height": 127
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    },
+    "hero_1_name": {
+      "roi": {
+        "x": 255,
+        "y": 672,
+        "width": 872,
+        "height": 112
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    },
+    "hero_2_title": {
+      "roi": {
+        "x": 522,
+        "y": 48,
+        "width": 680,
+        "height": 130
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    },
+    "hero_2_name": {
+      "roi": {
+        "x": 734,
+        "y": 675,
+        "width": 390,
+        "height": 104
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    },
+    "hero_menu": {
+      "roi": {
+        "x": 299,
+        "y": 38,
+        "width": 144,
+        "height": 139
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    },
+    "your_heroes_title": {
+      "roi": {
+        "x": 575,
+        "y": 85,
+        "width": 594,
+        "height": 133
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    },
+    "scroll_knob": {
+      "roi": {
+        "x": 253,
+        "y": 784,
+        "width": 873,
+        "height": 95
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    },
+    "confirm": {
+      "roi": {
+        "x": 650,
+        "y": 887,
+        "width": 379,
+        "height": 144
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    },
+    "loading": {
+      "roi": {
+        "x": 585,
+        "y": 386,
+        "width": 569,
+        "height": 239
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    },
+    "getting_server_data": {
+      "roi": {
+        "x": 463,
+        "y": 531,
+        "width": 824,
+        "height": 201
+      },
+      "threshold": 0.9,
+      "match_mode": "gray"
+    }
+  }
+}

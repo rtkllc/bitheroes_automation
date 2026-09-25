@@ -1,5 +1,8 @@
 import os
+from dotenv import load_dotenv
 
+# Load environment variables from .env file
+load_dotenv()
 
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(PROJECT_ROOT, "data")
@@ -36,8 +39,8 @@ WEEKLY_LOBBY_ICONS = [
     # "gvgicon",
     "invasionicon",
     # "expeditionicon",
-    # "gauntleticon",
-    "trialsicon",
+    "gauntleticon",
+    # "trialsicon",
     "bossicon",
     # "raidicon",
 ]
@@ -74,3 +77,8 @@ VERIFY_GONE_ATTEMPT_DELAY_SECONDS = 0.1
 LOG_LEVEL = "DEBUG"
 LOG_TO_CONSOLE = True
 LOG_TO_FILE = True
+
+# Telegram Notifications
+TELEGRAM_NOTIFICATIONS_ENABLED = os.getenv("TELEGRAM_NOTIFICATIONS_ENABLED", "false").lower() == "true"
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")

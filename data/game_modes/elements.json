@@ -2,82 +2,82 @@
   "elements": {
     "pvpicon": {
       "roi": {
-        "x": 4,
-        "y": 97,
-        "width": 99,
-        "height": 94
+        "x": 40,
+        "y": 153,
+        "width": 187,
+        "height": 182
       },
-      "threshold": 0.9,
+      "threshold": 0.85,
       "match_mode": "gray"
     },
     "gvgicon": {
       "roi": {
-        "x": 905,
-        "y": 270,
-        "width": 109,
-        "height": 113
+        "x": 1529,
+        "y": 465,
+        "width": 177,
+        "height": 170
       },
       "threshold": 0.9,
       "match_mode": "gray"
     },
     "gauntleticon": {
       "roi": {
-        "x": 914,
-        "y": 378,
-        "width": 98,
-        "height": 99
+        "x": 1546,
+        "y": 636,
+        "width": 157,
+        "height": 173
       },
       "threshold": 0.9,
       "match_mode": "gray"
     },
     "bossicon": {
       "roi": {
-        "x": 11,
-        "y": 194,
-        "width": 85,
-        "height": 83
+        "x": 44,
+        "y": 332,
+        "width": 149,
+        "height": 134
       },
-      "threshold": 0.9,
+      "threshold": 0.85,
       "match_mode": "gray"
     },
     "raidicon": {
       "roi": {
-        "x": 17,
-        "y": 284,
-        "width": 78,
-        "height": 86
+        "x": 50,
+        "y": 477,
+        "width": 147,
+        "height": 156
       },
-      "threshold": 0.9,
+      "threshold": 0.85,
       "match_mode": "gray"
     },
     "trialsicon": {
       "roi": {
-        "x": 924,
-        "y": 378,
-        "width": 80,
-        "height": 82
+        "x": 1548,
+        "y": 627,
+        "width": 153,
+        "height": 165
       },
       "threshold": 0.9,
       "match_mode": "gray"
     },
     "invasionicon": {
       "roi": {
-        "x": 920,
-        "y": 281,
-        "width": 92,
-        "height": 91
+        "x": 1537,
+        "y": 467,
+        "width": 177,
+        "height": 181
       },
       "threshold": 0.9,
       "match_mode": "gray"
     },
     "expeditionicon": {
       "roi": {
-        "x": 905,
-        "y": 267,
-        "width": 113,
-        "height": 124
+        "x": 1559,
+        "y": 466,
+        "width": 186,
+        "height": 180
       },
-      "threshold": 0.9,
+      "threshold": 0.85,
       "match_mode": "gray"
     }
   }

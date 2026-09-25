@@ -73,8 +73,8 @@ usage() {
   cat <<'EOF'
 Usage:
   ./capture.sh                 # interactive menu
-  ./capture.sh setup-zone
-  ./capture.sh global_lobby
+  ./capture.sh setup-zone      # configure game zone
+  ./capture.sh global_lobby    # capture global elements (not needed)
   ./capture.sh common
   ./capture.sh game_modes
   ./capture.sh world_boss

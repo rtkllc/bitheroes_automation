@@ -2,30 +2,30 @@
   "elements": {
     "summon": {
       "roi": {
-        "x": 607,
-        "y": 410,
-        "width": 168,
-        "height": 134
+        "x": 1039,
+        "y": 712,
+        "width": 251,
+        "height": 179
       },
       "threshold": 0.9,
       "match_mode": "gray"
     },
     "heroic": {
       "roi": {
-        "x": 657,
-        "y": 260,
-        "width": 198,
-        "height": 71
+        "x": 1125,
+        "y": 456,
+        "width": 292,
+        "height": 94
       },
       "threshold": 0.9,
       "match_mode": "gray"
     },
     "rerun": {
       "roi": {
-        "x": 333,
-        "y": 563,
-        "width": 399,
-        "height": 89
+        "x": 529,
+        "y": 941,
+        "width": 739,
+        "height": 159
       },
       "threshold": 0.9,
       "match_mode": "gray"

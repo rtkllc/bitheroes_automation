@@ -21,6 +21,7 @@ from core.matcher import Matcher
 from core.mouse_controller import MouseController
 from core.template_store import TemplateStore
 from core.unstuck import Unstuck
+from core.notifications import get_notifier
 
 
 logger = get_logger("cycle")
@@ -50,13 +51,22 @@ class CycleMode:
                 return False
             modes.append(mode)
 
+        notifier = get_notifier()
         logger.info("cycle_start")
+        completed_modes = []
+        total_modes = len(modes)
+
         for name, fn in modes:
             logger.info(f"cycle_mode_start mode={name}")
             ok = fn()
             logger.info(f"cycle_mode_end mode={name} ok={ok}")
-            if not ok:
+
+            if ok:
+                completed_modes.append(name)
+                notifier.notify_cycle_progress(name, completed_modes, total_modes)
+            else:
                 logger.warning(f"cycle_abort mode={name}")
+                notifier.notify_failure(f"cycle ({name})", f"Failed at mode: {name}")
                 return False
 
         logger.info("cycle_end")

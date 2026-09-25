@@ -2,6 +2,7 @@ import argparse
 
 import config
 from core.logging import setup_logging
+from core.notifications import get_notifier
 from tools.setup_game_zone import setup_game_zone
 from tools.capture_element import capture_element
 from automation.pvp import PVPMode
@@ -90,36 +91,47 @@ def main() -> int:
 
     if args.command == "run":
         ctx = AutomationContext.load_from_disk()
+        notifier = get_notifier()
+        notifier.notify_start(args.mode)
+
+        success = False
         if args.mode == "pvp":
-            return 0 if PVPMode(ctx).run() else 1
-        if args.mode == "quest":
-            return 0 if QuestMode(ctx).run() else 1
-        if args.mode == "gvg":
-            return 0 if GVGMode(ctx).run() else 1
-        if args.mode == "gauntlet":
-            return 0 if GauntletMode(ctx).run() else 1
-        if args.mode == "invasion":
-            return 0 if InvasionMode(ctx).run() else 1
-        if args.mode == "trials":
-            return 0 if TrialsMode(ctx).run() else 1
-        if args.mode == "world_boss":
-            return 0 if WorldBossMode(ctx).run() else 1
-        if args.mode == "raid":
-            return 0 if RaidMode(ctx).run() else 1
-        if args.mode == "quest_raid":
-            return 0 if QuestRaidMode(ctx).run() else 1
-        if args.mode == "expedition":
-            return 0 if ExpeditionMode(ctx).run() else 1
-        if args.mode == "cycle":
-            return 0 if CycleMode(ctx).run() else 1
-        if args.mode == "full_cycle":
-            return 0 if FullCycleHeroesMode(ctx).run() else 1
-        if args.mode == "hero_switch":
-            return 0 if HeroSwitchMode(ctx).run() else 1
-        if args.mode == "hero_switch_cycle":
-            return 0 if HeroSwitchCycleMode(ctx).run() else 1
-        if args.mode == "loading_test":
-            return 0 if LoadingTestMode(ctx).run() else 1
+            success = PVPMode(ctx).run()
+        elif args.mode == "quest":
+            success = QuestMode(ctx).run()
+        elif args.mode == "gvg":
+            success = GVGMode(ctx).run()
+        elif args.mode == "gauntlet":
+            success = GauntletMode(ctx).run()
+        elif args.mode == "invasion":
+            success = InvasionMode(ctx).run()
+        elif args.mode == "trials":
+            success = TrialsMode(ctx).run()
+        elif args.mode == "world_boss":
+            success = WorldBossMode(ctx).run()
+        elif args.mode == "raid":
+            success = RaidMode(ctx).run()
+        elif args.mode == "quest_raid":
+            success = QuestRaidMode(ctx).run()
+        elif args.mode == "expedition":
+            success = ExpeditionMode(ctx).run()
+        elif args.mode == "cycle":
+            success = CycleMode(ctx).run()
+        elif args.mode == "full_cycle":
+            success = FullCycleHeroesMode(ctx).run()
+        elif args.mode == "hero_switch":
+            success = HeroSwitchMode(ctx).run()
+        elif args.mode == "hero_switch_cycle":
+            success = HeroSwitchCycleMode(ctx).run()
+        elif args.mode == "loading_test":
+            success = LoadingTestMode(ctx).run()
+
+        if success:
+            notifier.notify_success(args.mode)
+            return 0
+        else:
+            notifier.notify_failure(args.mode)
+            return 1
 
     return 1
 
