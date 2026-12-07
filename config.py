@@ -39,8 +39,8 @@ WEEKLY_LOBBY_ICONS = [
     # "gvgicon",
     "invasionicon",
     # "expeditionicon",
-    "gauntleticon",
-    # "trialsicon",
+    # "gauntleticon",
+    "trialsicon",
     "bossicon",
     # "raidicon",
 ]

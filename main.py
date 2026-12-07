@@ -23,12 +23,19 @@ from automation.expedition import ExpeditionMode
 from core.context import AutomationContext
 
 
+def start_telegram_bot() -> None:
+    """Start the Telegram bot"""
+    import telegram_bot
+    telegram_bot.main()
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Bit Heroes Automation v4")
 
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("setup-game-zone")
+    sub.add_parser("telegram-bot")
 
     cap = sub.add_parser("capture-element")
     cap.add_argument(
@@ -83,6 +90,10 @@ def main() -> int:
 
     if args.command == "setup-game-zone":
         setup_game_zone()
+        return 0
+
+    if args.command == "telegram-bot":
+        start_telegram_bot()
         return 0
 
     if args.command == "capture-element":

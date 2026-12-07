@@ -52,10 +52,10 @@
     },
     "trialsicon": {
       "roi": {
-        "x": 1548,
-        "y": 627,
-        "width": 153,
-        "height": 165
+        "x": 1551,
+        "y": 618,
+        "width": 162,
+        "height": 180
       },
       "threshold": 0.9,
       "match_mode": "gray"
@@ -72,12 +72,12 @@
     },
     "expeditionicon": {
       "roi": {
-        "x": 1559,
-        "y": 466,
-        "width": 186,
-        "height": 180
+        "x": 1518,
+        "y": 465,
+        "width": 199,
+        "height": 174
       },
-      "threshold": 0.85,
+      "threshold": 0.9,
       "match_mode": "gray"
     }
   }

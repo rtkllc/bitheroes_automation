@@ -24,6 +24,7 @@ class TelegramNotifier:
             return False
 
         try:
+            logger.info(f"Sending Telegram message: {message[:50]}...")
             payload = {
                 "chat_id": self.chat_id,
                 "text": message,
@@ -46,27 +47,27 @@ class TelegramNotifier:
 
     def notify_start(self, mode: str) -> bool:
         message = f"🚀 Bit Heroes Automation Started\nMode: {mode}"
-        return self.send_message(message, parse_mode="Markdown")
+        return self.send_message(message, parse_mode=None)
 
     def notify_success(self, mode: str, details: Optional[str] = None) -> bool:
         message = f"✅ Bit Heroes Automation Completed\nMode: {mode}"
         if details:
             message += f"\n{details}"
-        return self.send_message(message, parse_mode="Markdown")
+        return self.send_message(message, parse_mode=None)
 
     def notify_failure(self, mode: str, error: Optional[str] = None) -> bool:
         message = f"❌ Bit Heroes Automation Failed\nMode: {mode}"
         if error:
             message += f"\nError: {error}"
-        return self.send_message(message, parse_mode="Markdown")
+        return self.send_message(message, parse_mode=None)
 
     def notify_stuck(self, mode: str, context: str) -> bool:
         message = f"⚠️ Bit Heroes Automation Stuck\nMode: {mode}\nContext: {context}"
-        return self.send_message(message, parse_mode="Markdown")
+        return self.send_message(message, parse_mode=None)
 
     def notify_cycle_progress(self, current_mode: str, completed_modes: list, total_modes: int) -> bool:
         message = f"🔄 Cycle Progress\nCompleted: {current_mode} ({len(completed_modes)}/{total_modes})"
-        return self.send_message(message, parse_mode="Markdown")
+        return self.send_message(message, parse_mode=None)
 
 
 # Global notifier instance

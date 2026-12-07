@@ -3,6 +3,13 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+# Use virtual environment Python if available, otherwise system Python
+if [[ -f "$SCRIPT_DIR/.venv/bin/python" ]]; then
+  PYTHON="$SCRIPT_DIR/.venv/bin/python"
+else
+  PYTHON="python3"
+fi
+
 GAME_ZONE_JSON="$SCRIPT_DIR/data/game_zones/game_zone.json"
 
 COMMON_REQUIRED=(
@@ -141,9 +148,9 @@ capture_one() {
   fi
 
   if [[ -n "$threshold" ]]; then
-    python3 "$SCRIPT_DIR/main.py" capture-element "$category" "$name" --threshold "$threshold"
+    "$PYTHON" "$SCRIPT_DIR/main.py" capture-element "$category" "$name" --threshold "$threshold"
   else
-    python3 "$SCRIPT_DIR/main.py" capture-element "$category" "$name"
+    "$PYTHON" "$SCRIPT_DIR/main.py" capture-element "$category" "$name"
   fi
 }
 
@@ -168,7 +175,7 @@ replicate_element() {
 
   cp -f "$src_png" "$dst_png"
 
-  python3 - "$src_json" "$dst_json" "$name" <<'PY'
+  "$PYTHON" - "$src_json" "$dst_json" "$name" <<'PY'
 import json
 import os
 import sys
@@ -211,7 +218,7 @@ is_captured() {
     return 1
   fi
 
-  python3 - "$json_path" "$name" <<'PY'
+  "$PYTHON" - "$json_path" "$name" <<'PY'
 import json
 import sys
 
@@ -367,7 +374,7 @@ menu() {
 
     case "$REPLY" in
       1)
-        python3 "$SCRIPT_DIR/main.py" setup-game-zone
+        "$PYTHON" "$SCRIPT_DIR/main.py" setup-game-zone
         ;;
       2)
         capture_group global_lobby
@@ -426,7 +433,7 @@ case "${1:-}" in
     exit 0
     ;;
   setup-zone)
-    exec python3 "$SCRIPT_DIR/main.py" setup-game-zone
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" setup-game-zone
     ;;
   missing)
     capture_missing

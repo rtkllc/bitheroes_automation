@@ -31,6 +31,7 @@ Modes:
   hero_switch
   hero_switch_cycle
   loading_test
+  telegram-bot
 EOF
 }
 
@@ -87,9 +88,12 @@ case "$MODE" in
   loading_test)
     exec "$PYTHON" "$SCRIPT_DIR/main.py" run loading_test
     ;;
+  telegram-bot)
+    exec "$PYTHON" "$SCRIPT_DIR/main.py" telegram-bot
+    ;;
   trials|boss)
     echo "Mode '$MODE' is not implemented in bh_v4 yet."
-    echo "Implemented modes: pvp, quest, gvg, gauntlet, world_boss, raid, cycle, full_cycle, hero_switch, hero_switch_cycle, loading_test"
+    echo "Implemented modes: pvp, quest, gvg, gauntlet, world_boss, raid, cycle, full_cycle, hero_switch, hero_switch_cycle, loading_test, telegram-bot"
     exit 2
     ;;
   *)

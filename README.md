@@ -60,6 +60,43 @@ Repeat for every mode you want to automate. Elements are stored under `data/<cat
 
 ## Usage
 
+### Telegram Bot Control (New!)
+
+You can now control the automation via Telegram bot commands:
+
+1. **Start the bot:**
+   ```bash
+   source .venv/bin/activate
+   python telegram_bot.py
+   ```
+
+2. **Available commands (send to your Telegram bot):**
+   - `/start_pvp` - Start PVP automation
+   - `/start_quest` - Start Quest automation
+   - `/start_gvg` - Start GVG automation
+   - `/start_gauntlet` - Start Gauntlet automation
+   - `/start_invasion` - Start Invasion automation
+   - `/start_trials` - Start Trials automation
+   - `/start_world_boss` - Start World Boss automation
+   - `/start_raid` - Start Raid automation
+   - `/start_quest_raid` - Start Quest+Raid automation
+   - `/start_expedition` - Start Expedition automation
+   - `/start_cycle` - Start Weekly Cycle automation
+   - `/start_full_cycle` - Start Full Hero Cycle automation
+   - `/start_hero_switch` - Start Hero Switch automation
+   - `/start_hero_switch_cycle` - Start Hero Switch Cycle automation
+   - `/start_loading_test` - Start Loading Test
+   - `/status` - Check if automation is running
+   - `/stop` - Stop current automation
+   - `/help` - Show all available commands
+
+3. **Features:**
+   - 🚀 Start any automation mode remotely via Telegram
+   - 🔒 Security: Only your authorized chat ID can control the bot
+   - 🔄 Status tracking: Prevents concurrent automation runs
+   - 📱 Notifications: You'll still receive success/failure notifications
+   - ⚡ Background execution: Bot continues running while automation executes
+
 ### Run a Single Mode
 
 ```bash
